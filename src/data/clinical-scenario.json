@@ -1,0 +1,421 @@
+{
+  "meta": {
+    "id": "acute-dyspnea-hf-001",
+    "title": "Acute Dyspnea in an Older Adult With Heart Failure",
+    "subtitle": "Clinical reasoning simulation — acute care / advanced practice nursing",
+    "version": "1.0.0",
+    "localeNote": "Patient quotes and some facilitator prompts are in Korean; UI chrome is English.",
+    "hiddenDiagnosis": "Acute pulmonary edema due to acute decompensated HFrEF",
+    "hiddenDiagnosisKo": "급성 폐부종 (acute pulmonary edema) — acute decompensated HFrEF"
+  },
+  "stageOrder": [
+    "initial_assessment",
+    "history_taking",
+    "physical_examination",
+    "diagnostic_tests",
+    "problem_identification",
+    "priority_interventions",
+    "reassessment",
+    "final_feedback"
+  ],
+  "stageLabels": {
+    "initial_assessment": {
+      "title": "Initial assessment",
+      "summary": "First impressions, safety, and objective baseline data on request."
+    },
+    "history_taking": {
+      "title": "History taking",
+      "summary": "Focused history — responses appear only when you ask."
+    },
+    "physical_examination": {
+      "title": "Physical examination",
+      "summary": "Focused exam findings revealed on request."
+    },
+    "diagnostic_tests": {
+      "title": "Diagnostic tests",
+      "summary": "Labs and imaging — request only what you need."
+    },
+    "problem_identification": {
+      "title": "Problem identification",
+      "summary": "Name problems, differentials, and supporting evidence."
+    },
+    "priority_interventions": {
+      "title": "Priority interventions",
+      "summary": "Stabilization, monitoring, and therapeutic priorities."
+    },
+    "reassessment": {
+      "title": "Reassessment",
+      "summary": "What to monitor after interventions; when to escalate."
+    },
+    "final_feedback": {
+      "title": "Final feedback",
+      "summary": "Faculty debrief — diagnosis and learning points."
+    }
+  },
+  "patient": {
+    "age": 85,
+    "sex": "male",
+    "pastHistory": [
+      "atrial fibrillation",
+      "angina",
+      "COPD",
+      "asthma-COPD overlap"
+    ],
+    "chiefComplaint": "Dyspnea worsening when lying down",
+    "mentalStatus": "alert"
+  },
+  "initialAssessment": {
+    "patientNarrative": "85세 남자 환자가 오늘 저녁부터 숨이 차서 응급실에 내원하였습니다. 환자는 “누우면 숨이 더 차고 가슴이 답답하다”고 말합니다. 현재 의식은 alert입니다.",
+    "facilitatorOpening": "환자를 처음 보았습니다. 우선 무엇을 확인하시겠습니까?",
+    "vitals": {
+      "BP": "101/65 mmHg",
+      "PR": "105/min",
+      "RR": "26/min",
+      "BT": "38.4℃",
+      "SpO2": "96%",
+      "mental": "alert"
+    },
+    "vitalsFacilitatorQuestion": "이 활력징후에서 우선적으로 주목해야 할 문제는 무엇입니까?",
+    "vitalsTeachingPoints": [
+      "Tachypnea and work of breathing despite SpO₂ that may look acceptable on pulse oximetry",
+      "Low-grade fever — consider infection as a precipitant or overlap diagnosis",
+      "Borderline BP in an older adult with suspected cardiogenic pulmonary edema — monitor perfusion and renal function",
+      "High-risk phenotype: older adult, multimorbidity, acute respiratory compromise"
+    ]
+  },
+  "historyTaking": {
+    "facilitatorPrompt": "병력은 질문할 때마다 환자 관점으로 응답합니다. 무엇을 물어보시겠습니까?",
+    "topics": [
+      {
+        "id": "onset",
+        "label": "발병·경과",
+        "response": "오늘 저녁부터 숨이 찼어요."
+      },
+      {
+        "id": "orthopnea",
+        "label": "체위(orthopnea)",
+        "response": "누우면 더 숨이 막혀서 앉아 있게 돼요."
+      },
+      {
+        "id": "chest",
+        "label": "흉부 증상",
+        "response": "양쪽 가슴이 답답한 느낌인데 통증은 심하지 않고 2점 정도예요."
+      },
+      {
+        "id": "cough",
+        "label": "기침·객담",
+        "response": "기침이 나고 가래가 좀 있어요."
+      },
+      {
+        "id": "exertion",
+        "label": "운동 시 호흡",
+        "response": "걸으면 더 숨이 차요."
+      },
+      {
+        "id": "meds",
+        "label": "약물",
+        "response": "심장약, 이뇨제, 항응고제를 먹고 있어요."
+      }
+    ]
+  },
+  "physicalExamination": {
+    "facilitatorPrompt": "신체진찰 소견은 요청 시 제공됩니다.",
+    "pathophysiologyQuestion": "양측 crackles와 누우면 심해지는 호흡곤란을 근거로 가장 먼저 의심해야 할 병태생리는 무엇입니까?",
+    "findings": [
+      "Lung sound: bilateral crackles, coarse breathing sound",
+      "Respiration: tachypneic, speaking in short sentences",
+      "Chest discomfort: bilateral chest tightness, NRS 2/10",
+      "Peripheral edema: mild lower-leg edema may be present",
+      "Skin: no cyanosis, but patient looks dyspneic"
+    ],
+    "expectedReasoningCue": "Pulmonary congestion / acute pulmonary edema pattern should lead the differential alongside infection and COPD overlap."
+  },
+  "diagnosticTests": {
+    "facilitatorPrompt": "검사 결과는 요청한 항목만 제공됩니다.",
+    "tests": {
+      "ekg": {
+        "label": "12-lead ECG",
+        "imageSrc": "image/EKG.JPG",
+        "imageAlt": "12-lead electrocardiogram (scenario illustration)",
+        "imageCaption": "교육용 심전도 이미지입니다. 아래 질문에 YES 또는 NO로 답하세요.",
+        "lines": [],
+        "yesNoQuestions": [
+          {
+            "id": "mi_suspicion",
+            "text": "MI 의심징후가 있나요?"
+          },
+          {
+            "id": "troponin_followup",
+            "text": "cardiac enzyme (Troponin) follow-up이 필요한가요?"
+          }
+        ]
+      },
+      "cxr": {
+        "label": "Chest PA",
+        "imageSrc": "image/Chest X ray_ER.JPG",
+        "imageAlt": "Chest radiograph PA view (scenario illustration)",
+        "imageCaption": "교육용 흉부 X선 이미지입니다. 영상에서 관찰되는 소견을 메모에 직접 기술하세요.",
+        "lines": [],
+        "learnerMemoPrompt": "위의 검사소견에서 관찰되는 것을 쓰시오.",
+        "learnerMemoHint": "",
+        "learnerMemoPlaceholder": "예: 심영역 판독, 폐유림·혈관 분포, 기관·횡격막 위치 등 영상 소견을 소유술합니다."
+      },
+      "lungus": {
+        "label": "Lung ultrasound",
+        "lines": ["B-line positive bilaterally (lung ultrasound)"]
+      },
+      "echo": {
+        "label": "Echocardiography",
+        "lines": [
+          "EF 20%",
+          "Severe LV systolic dysfunction",
+          "IVC plethora positive"
+        ]
+      },
+      "abga": {
+        "label": "Arterial blood gas (ABGA)",
+        "values": [
+          { "name": "pH", "value": "7.40" },
+          { "name": "PaCO₂ (mmHg)", "value": "31.5" },
+          { "name": "PaO₂ (mmHg)", "value": "60.3" },
+          { "name": "HCO₃⁻ (mmol/L)", "value": "21.9" }
+        ],
+        "hint": "FiO₂·채혈 시점을 기록하면 SpO₂와 해석이 일치하기 쉽습니다."
+      },
+      "labs": {
+        "label": "Laboratory",
+        "rows": [
+          ["D-dimer", "205"],
+          ["INR", "1.3"],
+          ["BUN / Cr", "36.5 / 1.5"],
+          ["Troponin I", "39.8"],
+          ["NT-proBNP", "6890"]
+        ],
+        "hint": "단위·참고치는 기관 기준으로 해석하십시오. INR만으로 DOAC 효과를 판단하지 않습니다."
+      }
+    },
+    "interpretationBullets": [
+      "NT-proBNP elevation strongly supports acute heart failure/decompensation.",
+      "BUN/Cr suggests renal stress — cardiorenal syndrome is possible.",
+      "Troponin elevation: consider ACS vs demand ischemia vs acute HF-related injury.",
+      "D-dimer is not strongly suggestive of PE in isolation — integrate with pretest probability.",
+      "LBBB limits STEMI rule-in/out — parallel strategies with cardiology are appropriate."
+    ]
+  },
+  "problemIdentification": {
+    "facilitatorPrompt": "이전 단계의 신체사정·검사 결과를 바탕으로 문제를 정리해 보십시오. 작성 후 필요 시 맨 아래에서 교수 참고 목록을 열 수 있습니다.",
+    "questionPrimary": "1) 위의 신체사정, 검사결과를 고려할 때 가장 주 건강문제는 무엇입니까?",
+    "questionRelated": "2) 위의 상황에서 관련 건강문제는 무엇입니까?",
+    "questionDifferential": "3) 현재 주호소와 관련해서 가능한 감별진단을 3개 이상 쓰시오.",
+    "primaryProblem": "Acute pulmonary edema due to acute decompensated HFrEF",
+    "associatedProblems": [
+      "Hypoxemia and increased work of breathing",
+      "Possible pneumonia or respiratory infection (fever + productive cough)",
+      "COPD / asthma-COPD overlap comorbidity",
+      "LBBB / wide QRS — rhythm and device implications after stabilization",
+      "Troponin elevation — ACS vs demand ischemia",
+      "Renal dysfunction / cardiorenal syndrome",
+      "Borderline blood pressure",
+      "Medication adjustment issues in acute HF (GDMT holds and timing)"
+    ],
+    "differentialHighlights": [
+      "Acute decompensated HF with pulmonary congestion",
+      "Pneumonia / CAP (evaluate severity and empiric therapy pathways)",
+      "COPD exacerbation",
+      "ACS (interpret cautiously with LBBB)",
+      "PE (lower probability here but never solely excluded by one lab value)"
+    ]
+  },
+  "priorityInterventions": {
+    "facilitatorPrompt": "문제 정리 단계에서 구분한 primary · associated · 감별과 연결하여, 아래 동일한 중재 목록을 각 질문마다 다시 보고 해당되는 항목만 표시하십시오. (자기점검용 · 채점 없음)",
+    "questionPrimary": "1) 본 사례의 primary problem을 해결하기 위한 중재에 표시하시오.",
+    "questionAssociated": "2) associated problem을 해결하기 위한 중재에 표시하시오.",
+    "questionDifferential": "3) differential diagnosis 확인을 위한 중재에 표시하시오.",
+    "checklistItems": [
+      { "id": "high_fowler", "label": "High Fowler position" },
+      { "id": "ecg_monitor", "label": "Continuous ECG monitoring" },
+      { "id": "pulse_ox", "label": "Continuous pulse oximetry" },
+      {
+        "id": "high_flow_nasal_o2",
+        "label": "High-flow nasal oxygen",
+        "triggersOxygenTeachingMoment": true
+      },
+      { "id": "bp_monitor", "label": "Frequent BP monitoring" },
+      { "id": "two_iv", "label": "Two IV lines if indicated" },
+      { "id": "io_uop", "label": "Strict intake/output and urine output monitoring" },
+      { "id": "escalation_plan", "label": "Escalation planning if respiratory distress worsens" },
+      { "id": "controlled_o2", "label": "Controlled oxygen therapy titrated to targets" },
+      {
+        "id": "high_fio2_no_titration",
+        "label": "High FiO₂ without titration to SpO₂ or ABG targets",
+        "triggersOxygenTeachingMoment": true
+      },
+      { "id": "niv", "label": "Consider NIV (CPAP/BiPAP) if pulmonary edema with respiratory distress" },
+      { "id": "loop_diuretic", "label": "IV loop diuretic (e.g., furosemide) with monitoring of electrolytes and renal function" },
+      { "id": "gdmt_hold", "label": "Initially hold Entresto (sacubitril/valsartan), Aldactone (spironolactone), Jardiance (empagliflozin) per acute HF pathways — institution-specific" },
+      { "id": "infection_eval", "label": "Evaluate infection; empiric antibiotics if pneumonia suspected" },
+      { "id": "serial_12lead_ekg", "label": "Serial 12-lead EKG" },
+      { "id": "troponin_check", "label": "Cardiac enzyme (troponin) check" },
+      { "id": "icu_dispo", "label": "Disposition to ICU/CCU if instability criteria met" }
+    ],
+    "oxygenTeachingMoment": {
+      "triggerLabel": "",
+      "bannerTitle": "Facilitator notice — COPD overlap",
+      "bannerText": "이 환자는 COPD 병력이 있습니다. 고유량·고농도 산소 적용 시 목표 SpO₂·ABGA 재평가를 계획하십시오."
+    },
+    "categoryHints": [
+      "Immediate stabilization & monitoring",
+      "Breathing support and gas exchange",
+      "Decongestion / diuresis",
+      "Medication safety (acute HF GDMT adjustments)",
+      "Infection evaluation when fever + productive cough",
+      "Consultation & disposition"
+    ]
+  },
+  "reassessment": {
+    "facilitatorPrompt": "중재 후 재평가입니다. 아래 두 부분을 순서대로 작성하십시오. (채점 없음)",
+    "treatmentResponse": {
+      "sectionTitle": "1) 치료 반응 평가",
+      "intro": "다음 자료를 참고하십시오.",
+      "dataLines": [
+        "RR 34/min",
+        "SpO₂ 88% despite oxygen 4 L/min",
+        "Drowsy",
+        "Urine output 20 mL/hr",
+        "BP 86/54 mmHg"
+      ],
+      "questionInterpret": "1) 위의 상황을 해석하시오.",
+      "questionConcern": "2) 무엇이 우려되는가?",
+      "questionInterventions": "3) 제공해야 하는 중재는?"
+    },
+    "escalationRedFlags": {
+      "sectionTitle": "2) 악화 징후 및 escalation",
+      "instructions": "다음 중 이 환자에서 즉시 escalation을 고려해야 하는 red flag를 모두 고르십시오. 각 항목이 왜 위험한지도 설명하십시오.",
+      "items": [
+        { "id": "spo2_ra", "label": "SpO₂ 96% on room air" },
+        { "id": "rr_accessory", "label": "RR 34/min with accessory muscle use" },
+        { "id": "bp_low", "label": "BP 84/52 mmHg" },
+        { "id": "uop_low", "label": "Urine output 15 mL/hr" },
+        { "id": "dyspnea_improved", "label": "Patient says dyspnea improved" },
+        { "id": "new_drowsy", "label": "New drowsiness" },
+        { "id": "wide_qrs_unstable", "label": "Wide QRS rhythm with unstable vital signs" },
+        { "id": "k_normal", "label": "K 4.2 mmol/L" },
+        { "id": "lactate_up", "label": "Lactate rising" },
+        { "id": "cr_up", "label": "Cr increasing from 1.5 to 2.1" }
+      ]
+    },
+    "facultyReference": {
+      "afterDiuresisMonitor": [
+        "Dyspnea severity and work of breathing",
+        "Respiratory rate and oxygen requirement",
+        "Pulse oximetry trends (and repeat ABG if clinically indicated)",
+        "Lung auscultation — congestion pattern",
+        "Urine output and fluid balance",
+        "Blood pressure and perfusion",
+        "Electrolytes — especially potassium and magnesium",
+        "Renal function — BUN/Cr trajectory",
+        "Clinical response vs need for respiratory escalation (NIV)"
+      ],
+      "escalationTriggers": [
+        "Worsening hypoxemia or respiratory fatigue",
+        "Need for NIV or impending intubation",
+        "Hypotension or shock",
+        "Altered mental status",
+        "Oliguria or rising creatinine",
+        "Unstable arrhythmia",
+        "Rising lactate or suspected sepsis"
+      ],
+      "reflectiveQuestions": [
+        "Did SpO₂ underestimate oxygenation risk relative to PaO₂ for this scenario?",
+        "How does fever change your differential and antibiotic threshold?",
+        "How would LBBB change your ACS pathway while troponin is elevated?"
+      ]
+    }
+  },
+  "finalFeedback": {
+    "caseDiagnosisLine": "이번 사례는 Acute pulmonary edema due to acute decompensated HFrEF입니다.",
+    "postSimulationInstruction": "시뮬레이션을 마친 후 다음에 답하세요.",
+    "questionMedicationHoldRestart": "1) 초기에 환자가 복용하던 약물을 HOLD 한 이유와 추후 어느 시점에 다시 복용하도록 한 이유는 무엇인가요?",
+    "questionConsultDiscussion": "2) 환자의 상황에서 다른 전문가에게 consult 해야 하는 상황은 무엇이 있었는지 논의해보세요.",
+    "questionSelfStrength": "3) 임상추론 역량을 위한 시나리오를 완료한 후 자신이 가장 잘 한 점을 서술하시오",
+    "questionHardestPart": "4) 임상추론 연습에서 가장 어려웠던 부분은 무엇이었나요?",
+    "referencesNote": "Clinical decisions must follow local protocols, scope of practice, and supervising physician/agreement standards.",
+    "facultyDebrief": {
+      "strengthsPrompt": "학습자가 잘한 점 (예: 안전 우선, 체계적 정보 요청, 감염 고려, 재평가 지표 제시)",
+      "gapsPrompt": "놓칠 수 있는 단서 (예: SpO₂만으로 안심, COPD 산소 목표, 이뇨 후 추적 검사, GDMT hold 근거)",
+      "unsafeChoicesPrompt": "비안전 또는 저우선 선택에 대한 교정 — ABC·혈역학·산소·원인 재점검 유도",
+      "recommendedSequence": [
+        "요청 기반 정보 수집 (VS → 병력 → 진찰 → 필요한 검사)",
+        "문제 목록 정리 및 감별 — HF 악화 vs 감염 vs ACS 등",
+        "우선 중재 — 체위·모니터링·산소/NIV·이뇨·약물 검토·감염 평가",
+        "재평가 지표 명시 및 disposition 결정",
+        "안정 후 교육·퇴원·추적 계획 (급성 첫 시점의 목표가 아님)"
+      ]
+    }
+  },
+  "uiStrings": {
+    "requestVitals": "Request vital signs",
+    "vitalsTitle": "Vital signs",
+    "requestExam": "Reveal examination findings",
+    "examTitle": "Physical examination findings",
+    "nextStage": "Complete stage & continue",
+    "simulationCompleteMessage": "모두 완료되었습니다. 수고하셨습니다.",
+    "prevStage": "Back",
+    "showFacultyReference": "교수 참고 목록 펼치기",
+    "hideFacultyReference": "교수 참고 목록 접기",
+    "loading": "Loading scenario…",
+    "loadError": "Could not load clinical scenario file.",
+    "continuePrompt": "다음으로 무엇을 확인하거나 시행하시겠습니까?",
+    "patientResponseHeading": "Patient response",
+    "patientProfileHeading": "Patient profile (demographics & past history)",
+    "historyConcernLabel": "위 병력에서 우려되는 임상 문제",
+    "historyConcernHint": "지금까지 확인한 병력을 바탕으로 우려되는 소견·감별·안전 이슈를 정리한 뒤, 아래 Facilitator 안내로 넘어가세요. (채점 없음 · 로컬만 저장)",
+    "historyConcernPlaceholder": "예: 심부전 악화·폐울혈 가능성, 발열·객담과 폐렴 감별, COPD/A-COPD 악화, orthopnea 의미, 항응고 복용 중 출혈·과교정 우려 등",
+    "vitalsAnswerLabel": "학습자 답변",
+    "vitalsAnswerHint": "위 질문에 대해 생각을 정리해 적어 보세요. (채점 없음 · 로컬에만 저장)",
+    "vitalsAnswerPlaceholder": "예: 빈호흡, 발열, 노인 고위험·호흡 악화 가능성, SpO₂만으로 안심하기 어려운 경우 등",
+    "examPathoAnswerLabel": "학습자 선택",
+    "examPathoNotesLabel": "근거·추가 서술 (선택)",
+    "examPathoNotesPlaceholder": "선택한 번호와 직결되는 임상 근거를 짧게 적어 보세요.",
+    "examPathoOpt1": "(1) Pulmonary congestion",
+    "examPathoOpt2": "(2) Infection",
+    "examPathoOpt3": "(3) COPD overlap",
+    "examPathoNeedExamFirst": "다음 단계로 가려면 먼저 신체진찰 소견을 확인하세요.",
+    "examPathoPickOne": "아래 보기 중 하나를 선택하세요. 다음 단계로는 (1)번만 진행할 수 있습니다.",
+    "examPathoWrongFeedback": "감염과 COPD 중첩도 감별에 포함되지만, 양측 crackles와 누워서 악화되는 호흡곤란(orthopnea) 패턴에서는 우선 폐울혈·폐부종 방향의 병태생리를 가장 먼저 의심합니다. (1)을 선택해 보세요.",
+    "examFacultyReasoningSummary": "교수 참고 (기대 추론 요지)",
+    "diagnosticMemoLabel": "학습자 메모 (정상·문제점)",
+    "diagnosticMemoHint": "해당 검사 소견이 정상 범위인지, 어떤 임상 문제를 시사하는지 짧게 정리해 보세요. (채점 없음)",
+    "diagnosticMemoPlaceholder": "예: 이상 소견 / 감별 포인트 / 추가로 필요한 정보 등",
+    "diagSequentialHint": "검사는 순서대로 요청합니다. 아래에서 결과를 확인한 뒤, 맨 아래 ‘다음 검사 요청’으로 이어가세요.",
+    "diagNextRequestLabel": "다음 검사 요청",
+    "diagNextRequestButton": "결과 확인 후 다음 검사 열기",
+    "diagAllRequested": "요청 가능한 검사를 모두 확인했습니다. 필요하면 위 카드를 다시 검토하세요.",
+    "problemIdPrimaryPlaceholder": "주 건강문제를 한 문장 또는 소목록으로 씁니다.",
+    "problemIdRelatedPlaceholder": "관련 건강문제를 나열합니다 (예: 호흡곤란, 감염 가능성, 공존질환 악화 등).",
+    "problemIdDifferentialPlaceholder": "감별진단을 3개 이상 번호나 줄바꿈으로 구분하여 씁니다.",
+    "problemIdFacultyFooterHint": "작성을 마친 뒤, 비교·점검이 필요할 때만 교수 참고 목록을 여세요.",
+    "problemIdFacultySectionTitle": "교수 참고 (선택)",
+    "priorityInterventionsHint": "아래 목록은 세 질문 모두에서 동일합니다. 각 질문에 맞는 중재만 체크하세요.",
+    "priorityInterventionsFacultyHint": "범주·정렬 참고가 필요할 때만 교수 힌트를 여세요.",
+    "priorityInterventionsFacultyTitle": "교수 참고 — 중재 범주 힌트",
+    "reassessmentInterpretPlaceholder": "호소·활력징후·의식·소변량 등을 통합하여 상태를 해석합니다.",
+    "reassessmentConcernPlaceholder": "호흡부전, 관류저하, 신기능, 의식변화 등 우려되는 문제를 구체적으로 씁니다.",
+    "reassessmentInterventionsPlaceholder": "산소·호흡보조, 혈역학·수액·이뇨 조정, 모니터링 강화, 전문의 소통·전원 등 실행 가능한 중재를 씁니다.",
+    "reassessmentRedFlagWhyLabel": "위험 근거·설명",
+    "reassessmentRedFlagWhyPlaceholder": "이 소견이 왜 즉시 escalation·재평가와 연결되는지 짧게 서술합니다.",
+    "reassessmentFacultyHint": "재평가 지표 목록이 필요할 때만 교수 참고를 여세요.",
+    "reassessmentFacultyTitle": "교수 참고 — 모니터링·악화 기준·성찰 질문",
+    "finalFeedbackMedPlaceholder": "예: ARNI/SGLT2i/aldosterone 차단제 등 급성 실패 시 hold 이유, 출원 전 재시작 vs 안정 후 재도입 기준 등",
+    "finalFeedbackConsultPlaceholder": "예: 심장내과(ICU 입원·디바이스·GDMT), 폐내과/호흡재활, 신장내과(카디오레널), 감염내과 등",
+    "finalFeedbackStrengthPlaceholder": "정보 수집, 안전 우선, 감별 정리, 중재 우선순위 등 구체적으로 적습니다.",
+    "finalFeedbackHardestPlaceholder": "예: 산소 목표, ACS vs demand ischemia, 감염 vs 순환 과부하 등",
+    "finalFeedbackFacultyHint": "facilitator 디브리핑 보조 질문이 필요할 때만 펼치세요.",
+    "finalFeedbackFacultyTitle": "교수 참고 — 디브리핑 프롬프트",
+    "exportResponsesButton": "내 답변 PDF로 저장",
+    "exportResponsesButtonShort": "답변 PDF 저장",
+    "exportResponsesHint": "활력·병력·진찰·검사 메모·문제 정리·중재 체크·재평가·마무리 성찰까지 작성한 내용을 하나의 PDF 파일로 저장합니다. LMS·과제 제출 시 이 파일을 첨부하면 됩니다. (서버로 전송되지 않으며 브라우저에서만 파일이 만들어집니다.)",
+    "exportPdfGenerating": "PDF 만드는 중…",
+    "exportPdfError": "PDF를 만들지 못했습니다. 잠시 후 다시 시도하거나 다른 브라우저에서 실행해 보세요."
+  }
+}

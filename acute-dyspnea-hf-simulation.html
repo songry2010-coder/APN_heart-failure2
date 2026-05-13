@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acute Dyspnea · HF 시뮬레이션</title>
+    <style>
+      :root {
+        --bg: #0f1419;
+        --surface: #1a2332;
+        --surface2: #243044;
+        --text: #e8eef5;
+        --muted: #9aa8b8;
+        --accent: #3d9aed;
+        --accent2: #5cdb95;
+        --danger: #f07178;
+        --radius: 12px;
+        --font: system-ui, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font);
+        background: radial-gradient(1200px 600px at 10% -10%, #1e3a5f 0%, transparent 55%),
+          radial-gradient(800px 400px at 100% 0%, #2d1f3d 0%, transparent 50%), var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+      }
+
+      .layout {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 2.5rem;
+      }
+
+      header.sim-header {
+        margin-bottom: 1.25rem;
+      }
+
+      .sim-header h1 {
+        font-size: 1.35rem;
+        font-weight: 650;
+        margin: 0 0 0.35rem;
+        letter-spacing: -0.02em;
+      }
+
+      .sim-header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .copd-banner {
+        background: linear-gradient(90deg, rgba(240, 113, 120, 0.15), rgba(240, 113, 120, 0.05));
+        border: 1px solid rgba(240, 113, 120, 0.45);
+        color: #ffd0d3;
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius);
+        margin-bottom: 1rem;
+        font-size: 0.92rem;
+      }
+
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      @media (min-width: 880px) {
+        .grid {
+          grid-template-columns: 300px 1fr;
+          align-items: start;
+        }
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: var(--radius);
+        padding: 1rem 1rem 1.1rem;
+      }
+
+      .panel h2 {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0 0 0.75rem;
+        font-weight: 600;
+      }
+
+      .opening-card {
+        background: linear-gradient(145deg, var(--surface2), var(--surface));
+        border: 1px solid rgba(61, 154, 237, 0.25);
+        border-radius: var(--radius);
+        padding: 1.1rem 1.15rem 1.15rem;
+        margin-bottom: 1rem;
+      }
+
+      .opening-card strong.fac {
+        display: block;
+        margin-top: 0.85rem;
+        color: var(--accent2);
+        font-weight: 600;
+      }
+
+      .btn-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      button.sim-btn {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--surface2);
+        color: var(--text);
+        padding: 0.45rem 0.65rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s;
+      }
+
+      button.sim-btn:hover:not(:disabled) {
+        background: #2d3d54;
+        border-color: rgba(61, 154, 237, 0.45);
+      }
+
+      button.sim-btn.is-done {
+        opacity: 0.55;
+        cursor: default;
+      }
+
+      button.sim-btn:disabled {
+        cursor: default;
+      }
+
+      button.sim-btn.danger {
+        border-color: rgba(240, 113, 120, 0.5);
+        color: #ffc9cc;
+      }
+
+      .section-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin: 0.6rem 0 0.35rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      #sim-feed {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .sim-card {
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: var(--radius);
+        padding: 1rem 1.05rem;
+        animation: cardIn 0.35s ease;
+      }
+
+      @keyframes cardIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .sim-card__title {
+        margin: 0 0 0.5rem;
+        font-size: 1rem;
+        color: var(--accent);
+      }
+
+      .sim-card__body {
+        font-size: 0.95rem;
+      }
+
+      .sim-card__next {
+        margin: 0.75rem 0 0;
+        padding-top: 0.65rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .sim-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+
+      .sim-table th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--muted);
+        padding: 0.35rem 0.75rem 0.35rem 0;
+        width: 42%;
+        vertical-align: top;
+      }
+
+      .sim-table td {
+        padding: 0.35rem 0;
+      }
+
+      .sim-list {
+        margin: 0;
+        padding-left: 1.15rem;
+      }
+
+      .sim-list li {
+        margin-bottom: 0.35rem;
+      }
+
+      .sim-quote {
+        margin: 0;
+        font-style: italic;
+        color: #dbe7f5;
+      }
+
+      .sim-note {
+        margin: 0.75rem 0 0;
+        padding: 0.6rem 0.65rem;
+        background: rgba(61, 154, 237, 0.08);
+        border-radius: 8px;
+        font-size: 0.9rem;
+      }
+
+      .sim-hint {
+        margin: 0.65rem 0 0;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .debrief {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .debrief button {
+        margin-bottom: 0.5rem;
+      }
+
+      #diagnosis-panel {
+        margin-top: 0.5rem;
+        padding: 0.75rem 0.85rem;
+        background: rgba(92, 219, 149, 0.08);
+        border: 1px solid rgba(92, 219, 149, 0.35);
+        border-radius: 8px;
+        font-size: 0.92rem;
+      }
+
+      footer.sim-foot {
+        margin-top: 2rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <header class="sim-header">
+        <h1 id="page-title">Acute Dyspnea in an Older Adult With Heart Failure</h1>
+        <p>웹 기반 Facilitator 보조 · 검사는 버튼으로 “요청”할 때만 표시됩니다.</p>
+      </header>
+
+      <div id="copd-banner" class="copd-banner" hidden></div>
+
+      <div class="grid">
+        <aside class="panel" aria-label="요청 메뉴">
+          <h2>정보 요청</h2>
+          <p class="section-label">객관적 데이터</p>
+          <div class="btn-grid">
+            <button type="button" class="sim-btn" data-reveal="vitals">활력징후 (VS)</button>
+            <button type="button" class="sim-btn" data-reveal="exam">신체진찰·청진</button>
+            <button type="button" class="sim-btn" data-reveal="ekg">12-lead ECG</button>
+            <button type="button" class="sim-btn" data-reveal="cxr">Chest PA</button>
+            <button type="button" class="sim-btn" data-reveal="lungus">Lung ultrasound</button>
+            <button type="button" class="sim-btn" data-reveal="abga">ABGA</button>
+            <button type="button" class="sim-btn" data-reveal="labs">Laboratory</button>
+            <button type="button" class="sim-btn" data-reveal="echo">Echocardiography</button>
+          </div>
+
+          <p class="section-label">병력 질문 (환자 응답)</p>
+          <div class="btn-grid">
+            <button type="button" class="sim-btn" data-history="onset">발병·경과</button>
+            <button type="button" class="sim-btn" data-history="orthopnea">체위</button>
+            <button type="button" class="sim-btn" data-history="chest">흉부</button>
+            <button type="button" class="sim-btn" data-history="cough">기침·객담</button>
+            <button type="button" class="sim-btn" data-history="exertion">운동 시</button>
+            <button type="button" class="sim-btn" data-history="meds">약물</button>
+          </div>
+
+          <p class="section-label">교육 규칙 (시뮬)</p>
+          <div class="btn-grid">
+            <button type="button" class="sim-btn danger" id="btn-high-flow">
+              고유량 산소 적용 (시나리오)
+            </button>
+          </div>
+        </aside>
+
+        <main>
+          <div class="opening-card">
+            <p id="opening-text">
+              85세 남자 환자가 오늘 저녁부터 숨이 차서 응급실에 내원하였다. 환자는 “누우면 숨이 더 차고 가슴이 답답하다”고 말한다.
+              현재 의식은 alert이다.
+            </p>
+            <strong class="fac">Facilitator: 환자를 처음 보았습니다. 우선 무엇을 확인하시겠습니까?</strong>
+          </div>
+
+          <div id="sim-feed" aria-live="polite" aria-relevant="additions"></div>
+
+          <div class="debrief">
+            <h2 style="font-size: 0.85rem; letter-spacing: normal; text-transform: none; color: var(--muted)">
+              디브리핑
+            </h2>
+            <button type="button" class="sim-btn" id="btn-show-diagnosis">숨겨진 진단 공개 (종료 후)</button>
+            <div id="diagnosis-panel" hidden></div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="sim-foot">오프라인 사용 가능 · 브라우저에서 이 HTML 파일을 열면 됩니다.</footer>
+    </div>
+
+    <script src="acute-dyspnea-hf-simulation-app.js" defer></script>
+  </body>
+</html>
